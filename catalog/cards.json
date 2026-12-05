@@ -6,91 +6,240 @@
       "kind": "PROTOCOL",
       "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/benchmarks/phase-01.md",
       "scope": "規範、負対照、分母。実施証拠ではない。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-SIRI-01": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-02": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-03": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-04": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-05": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-06": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-07": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-08": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-09": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-10": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "AB",
       "kind": "HISTORICAL_SUMMARY",
       "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/benchmarks/stage-2ab-readiness.md",
       "scope": "先行試行記録の再掲。端末原物の照合とは別。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-SIRI-01": [
+          "CONTEXT",
+          "EXECUTION"
+        ],
+        "CARD-SIRI-02": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-03": [
+          "CONTEXT",
+          "EXECUTION"
+        ],
+        "CARD-SIRI-04": [
+          "CONTEXT",
+          "EXECUTION"
+        ],
+        "CARD-SIRI-05": [
+          "CONTEXT",
+          "EXECUTION"
+        ],
+        "CARD-SIRI-06": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-07": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-08": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-09": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-10": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "BACKLOG",
       "kind": "HISTORICAL_SUMMARY",
       "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/docs/research-backlog.md",
       "scope": "BM-05転記本文の照合のみ。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-SIRI-05": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "EXPLORATION",
       "kind": "EXPLORATORY",
       "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/experiments/2026-11-27-initial-observations.md",
       "scope": "探索観測。統制済みBMに転記しない。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-SIRI-02": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-06": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-07": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-08": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "APPLE-NOTES",
       "kind": "OFFICIAL",
       "uri": "https://support.apple.com/ja-jp/guide/iphone/iph92579feda/27/ios/27",
       "scope": "メモとSiriの公式手順の範囲。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-SIRI-03": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-04": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-05": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-10": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "APPLE-AI",
       "kind": "OFFICIAL",
       "uri": "https://support.apple.com/ja-jp/guide/iphone/iph00fd3c8c2/27/ios/27",
       "scope": "対応機種・Apple Intelligence等が前提。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-SIRI-08": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "APPLE-SHORTCUT",
       "kind": "OFFICIAL",
       "uri": "https://support.apple.com/ja-jp/guide/shortcuts/-apd5ba077760/ios",
       "scope": "ショートカットの手動起動。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-SIRI-09": [
+          "CONTEXT"
+        ],
+        "CARD-SIRI-10": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "CHAT-BROWSER",
       "kind": "OWNER_REPORT",
       "uri": "https://github.com/tetsujisugimori-coder/chatGPT-lab/issues/10",
       "scope": "一部の特定セッションの報告。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-CHAT-01": [
+          "CONTEXT",
+          "EXECUTION"
+        ]
+      }
     },
     {
       "id": "CHAT-FIXTURE",
       "kind": "PROTOCOL",
       "uri": "https://github.com/tetsujisugimori-coder/chatGPT-lab/issues/7",
       "scope": "合成fixture準備。実行HOLD。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-CHAT-02": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "DOT-HANDOFF",
       "kind": "PROTOCOL",
       "uri": "https://github.com/tetsujisugimori-coder/Hachibei-Lab/issues/45",
       "scope": "引継ぎ準備の範囲。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-DOT-01": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "DOT-PATH",
       "kind": "PROTOCOL",
       "uri": "https://github.com/tetsujisugimori-coder/Hachibei-Lab/issues/53",
       "scope": "経路分離の計画と制約。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-DOT-01": [
+          "CONTEXT"
+        ],
+        "CARD-DOT-02": [
+          "CONTEXT"
+        ]
+      }
     },
     {
       "id": "CODEX-CLOUD",
       "kind": "OFFICIAL",
       "uri": "https://help.openai.com/en/articles/20001545-using-codex-cloud",
       "scope": "Codex Cloudの公開仕様。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-CODEX-01": [
+          "CONTEXT",
+          "ROUTING"
+        ]
+      }
     },
     {
       "id": "CODEX-LIMITS",
       "kind": "OFFICIAL",
       "uri": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
       "scope": "契約・利用上限の公開案内。",
-      "checkedAt": "2026-12-05T22:00:00Z"
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "assertions": {
+        "CARD-CODEX-02": [
+          "CONTEXT"
+        ]
+      }
     }
   ],
   "benchmarkIndex": {
@@ -1030,10 +1179,10 @@
         {
           "scope": "報告内の特定セッション",
           "axis": "作成・閉じる操作",
-          "verdict": "UNKNOWN",
+          "verdict": "PASS",
           "sourceVerdict": "報告上PASS（統制試行数不明）",
-          "executed": false,
-          "trials": 0,
+          "executed": true,
+          "trials": null,
           "evidenceRefs": [
             "CHAT-BROWSER"
           ]

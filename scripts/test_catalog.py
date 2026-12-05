@@ -64,6 +64,27 @@ class Contract(unittest.TestCase):
         self.mutate(lambda d, c: c["route"].update(
             attribution="OBSERVED", executor="external", evidenceRefs=["CHAT-BROWSER"]))
 
+    def test_unrelated_historical_result_cannot_prove_pass(self):
+        self.mutate(lambda d, c: c["observations"][0].update(
+            trials=1, executed=True, verdict="PASS", evidenceRefs=["BACKLOG"]))
+
+    def test_readiness_source_cannot_prove_run_for_different_bm(self):
+        self.mutate(lambda d, c: c["observations"][0].update(
+            trials=1, executed=True, verdict="PASS", evidenceRefs=["AB"]))
+
+    def test_raw_bare_pass_for_not_run(self):
+        self.mutate(lambda d, c: c["observations"][0].update(sourceVerdict="PASS"))
+
+    def test_unrelated_official_cannot_certify_routing(self):
+        self.mutate(lambda d, c: c["route"].update(
+            attribution="DOCUMENTED", executor="external", evidenceRefs=["APPLE-NOTES"]))
+
+    def test_doc_presence_does_not_prove_nonoffering(self):
+        data = copy.deepcopy(CATALOG)
+        data["cards"][-1]["availability"] = "NOT_OFFERED"
+        with self.assertRaises(ValueError):
+            validate(data, SCHEMA)
+
     def test_invalid_source_url(self):
         self.mutate(lambda d, c: d["sources"][0].update(uri="file:///private"))
 

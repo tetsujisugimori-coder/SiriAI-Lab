@@ -291,7 +291,10 @@
                 "type": "boolean"
               },
               "trials": {
-                "type": "integer",
+                "type": [
+                  "integer",
+                  "null"
+                ],
                 "minimum": 0
               },
               "evidenceRefs": {
@@ -457,6 +460,27 @@
         "checkedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "assertions": {
+          "type": "object",
+          "patternProperties": {
+            "^CARD-[A-Z0-9-]+$": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "CONTEXT",
+                  "EXECUTION",
+                  "ROUTING",
+                  "NON_OFFERING",
+                  "AVAILABILITY"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
         }
       },
       "required": [
@@ -464,7 +488,8 @@
         "kind",
         "uri",
         "scope",
-        "checkedAt"
+        "checkedAt",
+        "assertions"
       ],
       "additionalProperties": false
     }

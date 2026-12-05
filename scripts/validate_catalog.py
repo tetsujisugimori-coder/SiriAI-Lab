@@ -34,13 +34,19 @@ def validate(catalog, schema):
         url = urlsplit(source["uri"])
         if url.scheme != "https" or not url.hostname or url.username or url.password:
             raise ValueError("sources must be public-reference HTTPS URLs, without userinfo")
+        if set(source["assertions"]) - cards.keys():
+            raise ValueError("assertion scope refers to a missing card")
     feature_names = {}
     actual = {b: [] for b in catalog["benchmarkIndex"]}
     for card in cards.values():
-        def require_sources(refs):
+        def require_sources(refs, purpose=None):
             if not set(refs) <= sources.keys():
                 raise ValueError(f"{card['id']}: unresolved evidence")
-            return {sources[r]["kind"] for r in refs}
+            for ref in refs:
+                if card["id"] not in sources[ref]["assertions"]:
+                    raise ValueError(f"{card['id']}: out-of-scope evidence")
+            return {sources[r]["kind"] for r in refs if purpose is None
+                    or purpose in sources[r]["assertions"][card["id"]]}
 
         if feature_names.setdefault(card["featureId"], card["commonName"]) != card["commonName"]:
             raise ValueError("one shared feature ID must have one common name")
@@ -49,24 +55,28 @@ def validate(catalog, schema):
         for bid in card["benchmarkIds"]:
             actual[bid].append(card["id"])
         kinds = require_sources(card["sourceRefs"])
-        if card["availability"] == "NOT_OFFERED" and "OFFICIAL" not in kinds:
+        if card["availability"] == "NOT_OFFERED" and "OFFICIAL" not in require_sources(card["sourceRefs"], "NON_OFFERING"):
             raise ValueError("non-offering needs affirmative official evidence")
         if card["existence"] == "DOCUMENTED" and "OFFICIAL" not in kinds:
             raise ValueError("documented existence needs official evidence")
-        if card["existence"] == "OBSERVED" and not kinds & EXECUTION_KINDS:
+        if card["existence"] == "OBSERVED" and not require_sources(card["sourceRefs"], "EXECUTION") & EXECUTION_KINDS:
             raise ValueError("observed existence needs historical observation evidence")
         for item in card["observations"]:
-            kinds = require_sources(item["evidenceRefs"])
+            kinds = require_sources(item["evidenceRefs"], "EXECUTION")
+            if (not item["executed"] and item["sourceVerdict"].strip().upper() in
+                {"PASS", "PARTIAL", "FAIL", "FAILED", "PASSED"}):
+                raise ValueError("bare historical outcome cannot relabel an unstarted observation")
             if item["executed"] and not kinds & EXECUTION_KINDS:
                 raise ValueError("official documentation/self-description cannot prove a run")
         route = card["route"]
-        kinds = require_sources(route["evidenceRefs"])
+        kinds = require_sources(route["evidenceRefs"], "ROUTING")
         if route["attribution"] == "DOCUMENTED" and "OFFICIAL" not in kinds:
             raise ValueError("documented routing needs official source")
         if route["attribution"] == "OBSERVED" and not kinds & {"CONTROLLED", "INDEPENDENT"}:
             raise ValueError("routing requires direct controlled or independently matched evidence")
         if card["availability"] == "CONFIRMED_IN_SCOPE" and (
-            not any(o["executed"] and o["verdict"] == "PASS" for o in card["observations"])
+            not require_sources(card["sourceRefs"], "AVAILABILITY") & EXECUTION_KINDS
+            or not any(o["executed"] and o["verdict"] == "PASS" for o in card["observations"])
         ):
             raise ValueError("availability cannot be confirmed by an unexecuted trial")
     if {k: sorted(v) for k, v in actual.items()} != {k: sorted(v) for k, v in catalog["benchmarkIndex"].items()}:
