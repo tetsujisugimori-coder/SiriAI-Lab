@@ -1,0 +1,1463 @@
+{
+  "schemaVersion": "0.1.0",
+  "sources": [
+    {
+      "id": "PROTOCOL",
+      "kind": "PROTOCOL",
+      "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/benchmarks/phase-01.md",
+      "scope": "規範、負対照、分母。実施証拠ではない。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "AB",
+      "kind": "HISTORICAL_SUMMARY",
+      "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/benchmarks/stage-2ab-readiness.md",
+      "scope": "先行試行記録の再掲。端末原物の照合とは別。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "BACKLOG",
+      "kind": "HISTORICAL_SUMMARY",
+      "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/docs/research-backlog.md",
+      "scope": "BM-05転記本文の照合のみ。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "EXPLORATION",
+      "kind": "EXPLORATORY",
+      "uri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/blob/e733cea3ed7130a1adde41482113fa6c173db9ef/experiments/2026-11-27-initial-observations.md",
+      "scope": "探索観測。統制済みBMに転記しない。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "APPLE-NOTES",
+      "kind": "OFFICIAL",
+      "uri": "https://support.apple.com/ja-jp/guide/iphone/iph92579feda/27/ios/27",
+      "scope": "メモとSiriの公式手順の範囲。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "APPLE-AI",
+      "kind": "OFFICIAL",
+      "uri": "https://support.apple.com/ja-jp/guide/iphone/iph00fd3c8c2/27/ios/27",
+      "scope": "対応機種・Apple Intelligence等が前提。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "APPLE-SHORTCUT",
+      "kind": "OFFICIAL",
+      "uri": "https://support.apple.com/ja-jp/guide/shortcuts/-apd5ba077760/ios",
+      "scope": "ショートカットの手動起動。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "CHAT-BROWSER",
+      "kind": "OWNER_REPORT",
+      "uri": "https://github.com/tetsujisugimori-coder/chatGPT-lab/issues/10",
+      "scope": "一部の特定セッションの報告。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "CHAT-FIXTURE",
+      "kind": "PROTOCOL",
+      "uri": "https://github.com/tetsujisugimori-coder/chatGPT-lab/issues/7",
+      "scope": "合成fixture準備。実行HOLD。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "DOT-HANDOFF",
+      "kind": "PROTOCOL",
+      "uri": "https://github.com/tetsujisugimori-coder/Hachibei-Lab/issues/45",
+      "scope": "引継ぎ準備の範囲。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "DOT-PATH",
+      "kind": "PROTOCOL",
+      "uri": "https://github.com/tetsujisugimori-coder/Hachibei-Lab/issues/53",
+      "scope": "経路分離の計画と制約。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "CODEX-CLOUD",
+      "kind": "OFFICIAL",
+      "uri": "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+      "scope": "Codex Cloudの公開仕様。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": "CODEX-LIMITS",
+      "kind": "OFFICIAL",
+      "uri": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+      "scope": "契約・利用上限の公開案内。",
+      "checkedAt": "2026-12-05T22:00:00Z"
+    }
+  ],
+  "benchmarkIndex": {
+    "BM-01": [
+      "CARD-SIRI-01"
+    ],
+    "BM-02": [
+      "CARD-SIRI-02"
+    ],
+    "BM-03": [
+      "CARD-SIRI-03"
+    ],
+    "BM-04": [
+      "CARD-SIRI-04"
+    ],
+    "BM-05": [
+      "CARD-SIRI-05"
+    ],
+    "BM-06": [
+      "CARD-SIRI-06"
+    ],
+    "BM-07": [
+      "CARD-SIRI-07"
+    ],
+    "BM-08": [
+      "CARD-SIRI-08"
+    ],
+    "BM-09": [
+      "CARD-SIRI-09"
+    ],
+    "BM-10": [
+      "CARD-SIRI-10"
+    ]
+  },
+  "cards": [
+    {
+      "id": "CARD-SIRI-01",
+      "featureId": "CAP-001",
+      "commonName": "コード読解・指示遵守",
+      "productName": "提示コード読解",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F01",
+        "F06"
+      ],
+      "related": [],
+      "overview": "提示コードから識別子と座標を読む。",
+      "useCases": [
+        "提示コードから識別子と座標を読む。"
+      ],
+      "steps": [
+        "テキストで合成コードを提示。"
+      ],
+      "input": "合成コード",
+      "output": "座標・識別子と左右への言及",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "OBSERVED",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB"
+      ],
+      "benchmarkIds": [
+        "BM-01"
+      ],
+      "observations": [
+        {
+          "scope": "前便集約・独立端末証拠未照合",
+          "axis": "数値・識別子",
+          "verdict": "PASS",
+          "sourceVerdict": "記録上PASS 3・貼付誤りINVALID 1は別試行",
+          "executed": true,
+          "trials": 3,
+          "evidenceRefs": [
+            "AB"
+          ]
+        },
+        {
+          "scope": "前便集約・独立端末証拠未照合",
+          "axis": "指示遵守",
+          "verdict": "PASS",
+          "sourceVerdict": "記録上PASS 3・貼付誤りINVALID 1は別試行",
+          "executed": true,
+          "trials": 3,
+          "evidenceRefs": [
+            "AB"
+          ]
+        },
+        {
+          "scope": "前便集約・独立端末証拠未照合",
+          "axis": "誤貼付け",
+          "verdict": "INVALID",
+          "sourceVerdict": "INVALID",
+          "executed": true,
+          "trials": 1,
+          "evidenceRefs": [
+            "AB"
+          ]
+        }
+      ],
+      "unresolved": [
+        "正本入力、実機原票と独立条件の照合。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-02",
+      "featureId": "CAP-002",
+      "commonName": "公開PRメタデータ取得",
+      "productName": "公開GitHub PR取得候補",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F02",
+        "F06"
+      ],
+      "related": [
+        "CARD-SIRI-07",
+        "CARD-CHAT-02"
+      ],
+      "overview": "公開PRを指定してメタデータを照合する。",
+      "useCases": [
+        "公開PRを指定してメタデータを照合する。"
+      ],
+      "steps": [
+        "試行前後に全項目を独立取得。"
+      ],
+      "input": "URL・要求4項目",
+      "output": "タイトル、完全SHA、件数、全パス",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "EXPLORATION"
+      ],
+      "benchmarkIds": [
+        "BM-02"
+      ],
+      "observations": [
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "規範該当軸",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        }
+      ],
+      "unresolved": [
+        "公開性・前後の全値・経路の実機記録。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-03",
+      "featureId": "CAP-003",
+      "commonName": "メモの新規作成",
+      "productName": "Appleメモ作成",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F03",
+        "F06"
+      ],
+      "related": [],
+      "overview": "専用メモを新規作成し読み戻す。",
+      "useCases": [
+        "専用メモを新規作成し読み戻す。"
+      ],
+      "steps": [
+        "一意タイトルを指定しメモ側で確認。"
+      ],
+      "input": "試験タイトル・固定3行",
+      "output": "指定先のメモ1件・本文",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "OBSERVED",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "APPLE-NOTES"
+      ],
+      "benchmarkIds": [
+        "BM-03"
+      ],
+      "observations": [
+        {
+          "scope": "前便集約・独立端末証拠未照合",
+          "axis": "規範該当軸",
+          "verdict": "PASS",
+          "sourceVerdict": "PASS",
+          "executed": true,
+          "trials": 3,
+          "evidenceRefs": [
+            "AB"
+          ]
+        }
+      ],
+      "unresolved": [
+        "保存先と端末原画像の照合。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-04",
+      "featureId": "CAP-004",
+      "commonName": "メモへの追記",
+      "productName": "Appleメモ追記",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F03",
+        "F06"
+      ],
+      "related": [],
+      "overview": "既存本文を維持したまま1回追記する。",
+      "useCases": [
+        "既存本文を維持したまま1回追記する。"
+      ],
+      "steps": [
+        "事前に元本文を読み戻し一意性を確認。"
+      ],
+      "input": "一意の試験メモと追記文",
+      "output": "元本文を保持した追記済みメモ",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "OBSERVED",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "APPLE-NOTES"
+      ],
+      "benchmarkIds": [
+        "BM-04"
+      ],
+      "observations": [
+        {
+          "scope": "前便集約・独立端末証拠未照合",
+          "axis": "規範該当軸",
+          "verdict": "PASS",
+          "sourceVerdict": "PASS",
+          "executed": true,
+          "trials": 3,
+          "evidenceRefs": [
+            "AB"
+          ]
+        }
+      ],
+      "unresolved": [
+        "原本文・回数・改行の独立確認。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-05",
+      "featureId": "CAP-005",
+      "commonName": "逐語保存",
+      "productName": "長文のAppleメモ保存",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F03",
+        "F06"
+      ],
+      "related": [],
+      "overview": "出力の見た目でなく全文を文字単位で比較する。",
+      "useCases": [
+        "出力の見た目でなく全文を文字単位で比較する。"
+      ],
+      "steps": [
+        "改行・行末空白を保持して比較。"
+      ],
+      "input": "固定430文字・24行",
+      "output": "保存から回収した全文",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "APPLE-NOTES",
+        "BACKLOG"
+      ],
+      "benchmarkIds": [
+        "BM-05"
+      ],
+      "observations": [
+        {
+          "scope": "前便集約・独立端末証拠未照合",
+          "axis": "逐語一致",
+          "verdict": "FAIL",
+          "sourceVerdict": "Siri転記本文 3/3 FAIL・手動対照別",
+          "executed": true,
+          "trials": 3,
+          "evidenceRefs": [
+            "AB"
+          ]
+        }
+      ],
+      "unresolved": [
+        "入力・保存・取得のどこでU+0020が増えたかUNKNOWN。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-06",
+      "featureId": "CAP-006",
+      "commonName": "専門語の綴り・読み上げ",
+      "productName": "専門用語読み上げ",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F01",
+        "F05"
+      ],
+      "related": [],
+      "overview": "文字出力と実際の発音を別々に観測。",
+      "useCases": [
+        "文字出力と実際の発音を別々に観測。"
+      ],
+      "steps": [
+        "採点表を先に固定。"
+      ],
+      "input": "Python / JavaScript / GitHub",
+      "output": "英字と日本語の読み上げ",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "EXPLORATION"
+      ],
+      "benchmarkIds": [
+        "BM-06"
+      ],
+      "observations": [
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "綴り",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        },
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "発音",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        }
+      ],
+      "unresolved": [
+        "許容発音と音声証拠条件の実機前確認。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-07",
+      "featureId": "CAP-007",
+      "commonName": "検索・指定URL取得",
+      "productName": "Web検索と本文到達",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F02",
+        "F06"
+      ],
+      "related": [
+        "CARD-SIRI-02"
+      ],
+      "overview": "検索・文字列・本文到達を別判定。",
+      "useCases": [
+        "検索・文字列・本文到達を別判定。"
+      ],
+      "steps": [
+        "前後参照値を保存し検索と読取を分離。"
+      ],
+      "input": "検索語、別会話でURL",
+      "output": "出典、文字列、経路証拠",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "EXPLORATION"
+      ],
+      "benchmarkIds": [
+        "BM-07"
+      ],
+      "observations": [
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "検索",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        },
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "文字列",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        },
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "本文到達",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        }
+      ],
+      "unresolved": [
+        "当該回答の本文への直接到達証拠。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-08",
+      "featureId": "CAP-008",
+      "commonName": "回答主体・経路の識別",
+      "productName": "Siri／外部AI連携",
+      "product": {
+        "name": "Siri",
+        "mode": "Siriの文字入力",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F06",
+        "F03"
+      ],
+      "related": [
+        "CARD-DOT-01"
+      ],
+      "overview": "画面や履歴と当該試行の経路を照合する。",
+      "useCases": [
+        "画面や履歴と当該試行の経路を照合する。"
+      ],
+      "steps": [
+        "外部送信条件を確認。文体だけでは認定しない。"
+      ],
+      "input": "無害な合成質問",
+      "output": "回答、連携画面、履歴",
+      "route": {
+        "initiator": "Siriの文字入力",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "DOCUMENTED",
+      "availability": "CONDITIONAL",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "EXPLORATION",
+        "APPLE-AI"
+      ],
+      "benchmarkIds": [
+        "BM-08"
+      ],
+      "observations": [
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "規範該当軸",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        }
+      ],
+      "unresolved": [
+        "端末の利用可否と当該試行の実行主体。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-09",
+      "featureId": "CAP-009",
+      "commonName": "決定的な変数入出力",
+      "productName": "ショートカットの変数連結",
+      "product": {
+        "name": "Siri",
+        "mode": "Shortcutsの手動操作",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F04",
+        "F05"
+      ],
+      "related": [
+        "CARD-SIRI-10"
+      ],
+      "overview": "AIを使わず固定テキストを連結する。",
+      "useCases": [
+        "AIを使わず固定テキストを連結する。"
+      ],
+      "steps": [
+        "Shortcutsアプリから手動起動。"
+      ],
+      "input": "SiriAI-Lab",
+      "output": "TEST-SiriAI-Lab",
+      "route": {
+        "initiator": "Shortcutsの手動操作",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "CONDITIONAL",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "APPLE-SHORTCUT"
+      ],
+      "benchmarkIds": [
+        "BM-09"
+      ],
+      "observations": [
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "規範該当軸",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        }
+      ],
+      "unresolved": [
+        "アクション名称・構成の端末確認。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-SIRI-10",
+      "featureId": "CAP-010",
+      "commonName": "メモ作成と追記の自動処理",
+      "productName": "ショートカットとAppleメモ",
+      "product": {
+        "name": "Siri",
+        "mode": "Shortcutsの手動操作",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F04",
+        "F03",
+        "F06"
+      ],
+      "related": [
+        "CARD-SIRI-09",
+        "CARD-SIRI-03"
+      ],
+      "overview": "AIを使わず作成と追記を分離する。",
+      "useCases": [
+        "AIを使わず作成と追記を分離する。"
+      ],
+      "steps": [
+        "作成PASS後のみ、書込み直前に追記対象を再確認。"
+      ],
+      "input": "専用フォルダ、一意タイトル、合成3行＋追記",
+      "output": "対象メモの件数・本文と追記",
+      "route": {
+        "initiator": "Shortcutsの手動操作",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "iPhone（試験端末の適用未確認）",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "合成入力・試験用データのみ。必要設定と送信先は実機で確認。",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "CONDITIONAL",
+      "sourceRefs": [
+        "PROTOCOL",
+        "AB",
+        "APPLE-NOTES",
+        "APPLE-SHORTCUT"
+      ],
+      "benchmarkIds": [
+        "BM-10"
+      ],
+      "observations": [
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "作成",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        },
+        {
+          "scope": "Stage 2-C 未実施",
+          "axis": "追記",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "PROTOCOL"
+          ]
+        }
+      ],
+      "unresolved": [
+        "使えるアクション、対象指定、権限、改行。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-CHAT-01",
+      "featureId": "CAP-101",
+      "commonName": "ブラウザー操作と権限境界",
+      "productName": "ブラウザー操作と権限境界",
+      "product": {
+        "name": "ChatGPT",
+        "mode": "Chat／Work Cloud／Work Local を分離",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F03",
+        "F05",
+        "F06"
+      ],
+      "related": [],
+      "overview": "Chatでの読取りと、Work Cloud起点・ローカルEdge実行を区別。 過去記録には作成・閉じる操作の報告上PASSがあるが、統制試行の件数は不明のため実測数にしない。",
+      "useCases": [
+        "Chatでの読取りと、Work Cloud起点・ローカルEdge実行を区別。"
+      ],
+      "steps": [
+        "同条件比較ではなく、根拠の範囲を保持して記述。"
+      ],
+      "input": "公開資料または合成データ",
+      "output": "ケース別の結果と証拠",
+      "route": {
+        "initiator": "Chat／Work Cloud／Work Local を分離",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "UNKNOWN",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "UNKNOWN",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "OBSERVED",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "CHAT-BROWSER"
+      ],
+      "benchmarkIds": [],
+      "observations": [
+        {
+          "scope": "報告内の特定セッション",
+          "axis": "作成・閉じる操作",
+          "verdict": "UNKNOWN",
+          "sourceVerdict": "報告上PASS（統制試行数不明）",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "CHAT-BROWSER"
+          ]
+        },
+        {
+          "scope": "同報告",
+          "axis": "明示解除と完全原状復帰",
+          "verdict": "BLOCKED",
+          "sourceVerdict": "BLOCKED",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "CHAT-BROWSER"
+          ]
+        },
+        {
+          "scope": "同報告",
+          "axis": "自動解除",
+          "verdict": "UNKNOWN",
+          "sourceVerdict": "UNKNOWN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "CHAT-BROWSER"
+          ]
+        }
+      ],
+      "unresolved": [
+        "現行利用可否・端末条件・内部処理主体を個別に確認する。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-CHAT-02",
+      "featureId": "CAP-002",
+      "commonName": "公開PRメタデータ取得",
+      "productName": "公開PRメタデータ取得",
+      "product": {
+        "name": "ChatGPT",
+        "mode": "固定fixture（実行なし）",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F02",
+        "F06"
+      ],
+      "related": [
+        "CARD-SIRI-02"
+      ],
+      "overview": "固定資料の準備。能力を実証したわけではない。",
+      "useCases": [
+        "固定資料の準備。能力を実証したわけではない。"
+      ],
+      "steps": [
+        "同条件比較ではなく、根拠の範囲を保持して記述。"
+      ],
+      "input": "公開資料または合成データ",
+      "output": "ケース別の結果と証拠",
+      "route": {
+        "initiator": "固定fixture（実行なし）",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "UNKNOWN",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "UNKNOWN",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "CHAT-FIXTURE"
+      ],
+      "benchmarkIds": [],
+      "observations": [
+        {
+          "scope": "合成fixture",
+          "axis": "運用実行",
+          "verdict": "HOLD",
+          "sourceVerdict": "HOLD",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "CHAT-FIXTURE"
+          ]
+        }
+      ],
+      "unresolved": [
+        "現行利用可否・端末条件・内部処理主体を個別に確認する。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-DOT-01",
+      "featureId": "CAP-102",
+      "commonName": "委任と引継ぎ",
+      "productName": "委任と引継ぎ",
+      "product": {
+        "name": "dot",
+        "mode": "dot起点・委任先の実行環境は別",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F04",
+        "F06"
+      ],
+      "related": [],
+      "overview": "引継ぎ・並行処理の条件と経路分離を別観点で整理。",
+      "useCases": [
+        "引継ぎ・並行処理の条件と経路分離を別観点で整理。"
+      ],
+      "steps": [
+        "同条件比較ではなく、根拠の範囲を保持して記述。"
+      ],
+      "input": "公開資料または合成データ",
+      "output": "ケース別の結果と証拠",
+      "route": {
+        "initiator": "dot起点・委任先の実行環境は別",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "UNKNOWN",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "UNKNOWN",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "DOT-HANDOFF",
+        "DOT-PATH"
+      ],
+      "benchmarkIds": [],
+      "observations": [
+        {
+          "scope": "過去の比較条件",
+          "axis": "継続作業の開始",
+          "verdict": "BLOCKED",
+          "sourceVerdict": "BLOCKED",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "DOT-HANDOFF"
+          ]
+        },
+        {
+          "scope": "過去の比較条件",
+          "axis": "隔離・自動共有",
+          "verdict": "UNKNOWN",
+          "sourceVerdict": "UNKNOWN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "DOT-PATH"
+          ]
+        }
+      ],
+      "unresolved": [
+        "現行利用可否・端末条件・内部処理主体を個別に確認する。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-DOT-02",
+      "featureId": "CAP-103",
+      "commonName": "証拠の取得と受け渡し",
+      "productName": "証拠の取得と受け渡し",
+      "product": {
+        "name": "dot",
+        "mode": "委任先から証拠を取得する候補",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F04",
+        "F06"
+      ],
+      "related": [
+        "CARD-DOT-01"
+      ],
+      "overview": "発話者、取得者、保存する主体を分ける。",
+      "useCases": [
+        "発話者、取得者、保存する主体を分ける。"
+      ],
+      "steps": [
+        "同条件比較ではなく、根拠の範囲を保持して記述。"
+      ],
+      "input": "公開資料または合成データ",
+      "output": "ケース別の結果と証拠",
+      "route": {
+        "initiator": "委任先から証拠を取得する候補",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "UNKNOWN",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "UNKNOWN",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "UNKNOWN",
+      "availability": "UNKNOWN",
+      "sourceRefs": [
+        "DOT-PATH"
+      ],
+      "benchmarkIds": [],
+      "observations": [
+        {
+          "scope": "過去の比較条件",
+          "axis": "経路分離の試行",
+          "verdict": "NOT_TESTED",
+          "sourceVerdict": "NOT_TESTED",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "DOT-PATH"
+          ]
+        }
+      ],
+      "unresolved": [
+        "現行利用可否・端末条件・内部処理主体を個別に確認する。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-CODEX-01",
+      "featureId": "CAP-104",
+      "commonName": "クラウドのコード開発タスク",
+      "productName": "クラウドのコード開発タスク",
+      "product": {
+        "name": "Codex Cloud",
+        "mode": "マネージドクラウドTask",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "related": [],
+      "overview": "リポジトリと設定付きのクラウド実行。CLIとは別。公開仕様のみ。",
+      "useCases": [
+        "リポジトリと設定付きのクラウド実行。CLIとは別。公開仕様のみ。"
+      ],
+      "steps": [
+        "同条件比較ではなく、根拠の範囲を保持して記述。"
+      ],
+      "input": "公開資料または合成データ",
+      "output": "ケース別の結果と証拠",
+      "route": {
+        "initiator": "マネージドクラウドTask",
+        "executor": "公開仕様上のCodex Cloud実行環境",
+        "location": "OpenAI管理クラウド",
+        "delegate": "UNKNOWN",
+        "attribution": "DOCUMENTED",
+        "evidenceRefs": [
+          "CODEX-CLOUD"
+        ]
+      },
+      "conditions": {
+        "device": "UNKNOWN",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "UNKNOWN",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "DOCUMENTED",
+      "availability": "CONDITIONAL",
+      "sourceRefs": [
+        "CODEX-CLOUD"
+      ],
+      "benchmarkIds": [],
+      "observations": [
+        {
+          "scope": "公開カード作成",
+          "axis": "開始〜中断〜終了・証拠取得",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "CODEX-CLOUD"
+          ]
+        }
+      ],
+      "unresolved": [
+        "現行利用可否・端末条件・内部処理主体を個別に確認する。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    },
+    {
+      "id": "CARD-CODEX-02",
+      "featureId": "CAP-105",
+      "commonName": "実行枠と契約条件",
+      "productName": "実行枠と契約条件",
+      "product": {
+        "name": "Codex Cloud",
+        "mode": "ChatGPT契約条件",
+        "version": "UNKNOWN"
+      },
+      "classification": [
+        "F05",
+        "F06"
+      ],
+      "related": [
+        "CARD-CODEX-01"
+      ],
+      "overview": "契約ごとの条件。個別アカウントの残り枠は不明。",
+      "useCases": [
+        "契約ごとの条件。個別アカウントの残り枠は不明。"
+      ],
+      "steps": [
+        "同条件比較ではなく、根拠の範囲を保持して記述。"
+      ],
+      "input": "公開資料または合成データ",
+      "output": "ケース別の結果と証拠",
+      "route": {
+        "initiator": "ChatGPT契約条件",
+        "executor": "UNKNOWN",
+        "location": "UNKNOWN",
+        "delegate": "UNKNOWN",
+        "attribution": "UNKNOWN",
+        "evidenceRefs": []
+      },
+      "conditions": {
+        "device": "UNKNOWN",
+        "os": "UNKNOWN",
+        "region": "UNKNOWN",
+        "language": "UNKNOWN",
+        "plan": "UNKNOWN",
+        "permissions": "UNKNOWN",
+        "limits": "UNKNOWN",
+        "cost": "UNKNOWN"
+      },
+      "existence": "DOCUMENTED",
+      "availability": "CONDITIONAL",
+      "sourceRefs": [
+        "CODEX-LIMITS"
+      ],
+      "benchmarkIds": [],
+      "observations": [
+        {
+          "scope": "公開カード作成",
+          "axis": "個別上限と証拠取得",
+          "verdict": "NOT_RUN",
+          "sourceVerdict": "NOT_RUN",
+          "executed": false,
+          "trials": 0,
+          "evidenceRefs": [
+            "CODEX-LIMITS"
+          ]
+        }
+      ],
+      "unresolved": [
+        "現行利用可否・端末条件・内部処理主体を個別に確認する。"
+      ],
+      "checkedAt": "2026-12-05T22:00:00Z",
+      "history": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-05T22:00:00Z",
+          "change": "初回試作。既存研究の判定は変更しない。"
+        }
+      ]
+    }
+  ]
+}
